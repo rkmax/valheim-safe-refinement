@@ -43,3 +43,7 @@ bash scripts/package.sh   # makes dist/SafeRefinement-<version>.zip
 ```
 
 The build uses the game's assemblies from your Steam install (`ValheimDir`). Add `-p:Deploy=true` to also copy the DLL into your game's `BepInEx/plugins`.
+
+## Credits
+
+Inspired by [MySix Forge of Potential](https://thunderstore.io/c/valheim/p/MysixValheimMods/MySix_ForgeOfPotential/) by MysixValheimMods: same behaviour, a failed refinement keeps the item. The code is new; none of it comes from that mod.
