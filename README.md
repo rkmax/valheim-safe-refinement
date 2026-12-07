@@ -1,10 +1,19 @@
 # SafeRefinement
 
-Valheim mod: a failed refinement at the Forge of Potential no longer destroys your item. It stays at the level it had.
+A failed refinement at the Forge of Potential no longer destroys your item. You keep it at the level it had.
 
 The odds and costs don't change. A refinement still succeeds 65% of the time, and the idol and materials are used up whether it succeeds or fails.
 
-Each player who refines needs it. The roll happens in the game of the player standing at the Forge, so a player without the mod still loses the item on a failure. Nothing goes on the server.
+Each player who refines needs it: a player without the mod still loses the item on a failure. Nothing goes on the server.
+
+## When it fails
+
+On a failure the Forge plays no failure effect, and the message tells you, with a random taunt under it:
+
+> Mistwalker failed to refine. Still level 4.
+> *Odin saw that. He's still laughing.*
+
+If a game update changes the Forge, the mod does nothing and writes an error to the BepInEx log. Failures break items again until the mod is updated.
 
 ## Install
 
@@ -17,15 +26,6 @@ Download `SafeRefinement-<version>.zip` from [Releases](../../releases), then:
 
 Don't run it together with another Forge of Potential mod (MySix Forge of Potential, PotentialReforged and others): they change the same code.
 
-## What it does
-
-In the unmodded game every idol has a break chance of 1, so the 35% of tries that don't succeed destroy the item and give back 35% of its materials. With the mod, a failed try gives the item back at its current level and plays no failure effect. The message in the middle of the screen says so, with a random taunt under it:
-
-> Mistwalker failed to refine. Still level 4.
-> *Odin saw that. He's still laughing.*
-
-If the game's refinement code changes in an update, the mod doesn't patch it and writes an error to the BepInEx log. Refinement is then vanilla again, breaks included, until the mod is updated.
-
 ## Settings
 
 `BepInEx/config/rkmax.saferefinement.cfg`, read again when you save the file:
@@ -33,7 +33,7 @@ If the game's refinement code changes in an update, the mod doesn't patch it and
 - `Enabled` (true): turn the mod off to get vanilla refinement back.
 - `FailureEffect` (false): play the Forge's failure effect on a failed try.
 
-Taunts live in `BepInEx/config/rkmax.saferefinement.quotes.txt`, one per line, written with 15 defaults the first time the game starts. Edit it while playing: the next failure uses the new list. Lines starting with `#` are skipped, and an empty file means no taunt. A taunt never repeats the previous one.
+Taunts live in `BepInEx/config/rkmax.saferefinement.quotes.txt`, one per line, with 15 to start. Edit it while playing and the next failure uses it. Lines starting with `#` are skipped, and an empty file means no taunt.
 
 ## Build
 
