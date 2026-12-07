@@ -74,7 +74,6 @@ internal static class DoCraftingPatch
 {
     private const string FailMessageKey = "$msg_upgrader_failed";
     private const string OwnKey = "rkmax_saferefinement_fail_";
-    private const string OwnText = "$1 failed to refine. Still level $2.";
     private const string QuoteColor = "#D9A066";
 
     private static readonly FieldInfo BreakChanceField =
@@ -144,7 +143,8 @@ internal static class DoCraftingPatch
         if (!Plugin.Enabled.Value)
             return vanilla;
         string quote = Quotes.Next();
-        string text = quote == null ? OwnText : $"{OwnText}\n<color={QuoteColor}>{quote}</color>";
+        string ownText = Text.T("$1 failed to refine. Still level $2.", "$1 no se pudo refinar. Sigue en nivel $2.");
+        string text = quote == null ? ownText : $"{ownText}\n<color={QuoteColor}>{quote}</color>";
         // Localize turns "$1" into "[1]" unless the text comes from a translation, so register one. It also
         // caches by key, so each distinct text gets its own key.
         string key = OwnKey + ((uint)text.GetStableHashCode()).ToString("x8");

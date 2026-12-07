@@ -13,6 +13,8 @@ On a failure the Forge plays no failure effect, and the message tells you, with 
 > Mistwalker failed to refine. Still level 4.
 > *Odin saw that. He's still laughing.*
 
+In Spanish the first line reads "Mistwalker no se pudo refinar. Sigue en nivel 4."
+
 If a game update changes the Forge, the mod does nothing and writes an error to the BepInEx log. Failures break items again until the mod is updated.
 
 ## Install
